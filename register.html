@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Criar Conta - Planejamento de Estudos</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="login-container">
+  <h2>📝 Criar Conta</h2>
+
+  <form id="registerForm">
+    <input 
+      type="text" 
+      id="regUser" 
+      placeholder="Usuário" 
+      autocomplete="username"
+      minlength="3"
+      required 
+    />
+
+    <div class="input-pass">
+      <input 
+        type="password" 
+        id="regPass" 
+        placeholder="Senha"
+        autocomplete="new-password"
+        minlength="4"
+        required 
+      />
+      <button type="button" class="toggle" id="togglePass" aria-label="Mostrar/ocultar senha">👁️</button>
+    </div>
+
+    <button type="submit" class="primary">Cadastrar</button>
+  </form>
+
+  <p class="links">
+    Já tem conta?
+    <a href="login.html">Entrar</a>
+  </p>
+
+  <button id="toggleDark" class="dark-btn" type="button">🌙 Modo Escuro</button>
+</div>
+
+<script src="js/crypto.js"></script>
+<script src="js/register.js"></script>
+
+<script>
+/* Redirecionar se já estiver logado */
+if (localStorage.getItem("usuarioLogado")) {
+  window.location.href = "index.html";
+}
+
+/* Mostrar/ocultar senha */
+const toggleBtn = document.getElementById("togglePass");
+const passInput = document.getElementById("regPass");
+
+toggleBtn.addEventListener("click", () => {
+  if (passInput.type === "password") {
+    passInput.type = "text";
+    toggleBtn.textContent = "🙈";
+  } else {
+    passInput.type = "password";
+    toggleBtn.textContent = "👁️";
+  }
+});
+
+/* Modo escuro unificado */
+const darkBtn = document.getElementById("toggleDark");
+
+if (localStorage.getItem("login_dark") === "true") {
+  document.body.classList.add("dark-mode");
+  darkBtn.textContent = "☀️ Modo Claro";
+}
+
+darkBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  const ativo = document.body.classList.contains("dark-mode");
+  
+  localStorage.setItem("login_dark", ativo ? "true" : "false");
+  darkBtn.textContent = ativo ? "☀️ Modo Claro" : "🌙 Modo Escuro";
+});
+</script>
+
+</body>
+</html>

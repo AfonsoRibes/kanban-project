@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Recuperar Senha - Planejamento de Estudos</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="login-container">
+  <h2>🔑 Recuperar Senha</h2>
+
+  <form id="recoverForm">
+    <input 
+      id="recUsuario" 
+      type="text" 
+      placeholder="Digite seu usuário" 
+      autocomplete="username"
+      required 
+    />
+
+    <button type="submit" class="primary">Recuperar</button>
+  </form>
+
+  <p class="links">
+    <a href="login.html">Voltar ao login</a>
+  </p>
+
+  <button id="toggleDark" class="dark-btn" type="button">🌙 Modo Escuro</button>
+</div>
+
+<script src="js/crypto.js"></script>
+<script src="js/recover.js"></script>
+
+<script>
+/* Redirecionar se já estiver logado */
+if (localStorage.getItem("usuarioLogado")) {
+  window.location.href = "index.html";
+}
+
+/* Modo escuro compartilhado */
+const darkBtn = document.getElementById("toggleDark");
+
+if (localStorage.getItem("login_dark") === "true") {
+  document.body.classList.add("dark-mode");
+  darkBtn.textContent = "☀️ Modo Claro";
+}
+
+darkBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  const ativo = document.body.classList.contains("dark-mode");
+  
+  localStorage.setItem("login_dark", ativo ? "true" : "false");
+  darkBtn.textContent = ativo ? "☀️ Modo Claro" : "🌙 Modo Escuro";
+});
+</script>
+
+</body>
+</html>

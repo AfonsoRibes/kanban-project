@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kanban Pro - Planejamento de Estudos</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="left-head">
+        <div class="titles">
+          <h1 id="main-title">📚 Planejamento de Estudos</h1>
+          <p id="subtitle">Organize seus conteúdos de forma visual e eficiente</p>
+        </div>
+        <div class="search-controls">
+          <input id="searchInput" type="search" placeholder="🔎 Buscar por título..." aria-label="Buscar por título" />
+          <select id="filterPriority" aria-label="Filtrar por prioridade">
+            <option value="">Prioridade (todas)</option>
+            <option value="Alta">Alta</option>
+            <option value="Média">Média</option>
+            <option value="Baixa">Baixa</option>
+          </select>
+          <input id="filterResponsavel" type="text" placeholder="Responsável" aria-label="Filtrar por responsável" />
+          <select id="filterDue" aria-label="Filtrar por vencimento">
+            <option value="">Vencimento</option>
+            <option value="atrasadas">Atrasadas</option>
+            <option value="7dias">Próx. 7 dias</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="right-head">
+        <button id="btnStats" title="Estatísticas">📊</button>
+        <button id="btnPomodoro" title="Timer Pomodoro">⏱️</button>
+        <button id="btnExport" title="Exportar dados">📥</button>
+        <button id="btnImport" title="Importar dados">📤</button>
+        <button id="btnFoco" title="Modo Foco">🎯</button>
+        <button id="btnFullscreen" title="Tela cheia">🖵</button>
+        <button id="btnMenu" aria-haspopup="true" aria-expanded="false">⚙️ Personalizar</button>
+        <button id="logoutBtn" title="Sair">🚪</button>
+
+        <!-- MENU PERSONALIZAÇÃO -->
+        <div id="menuPersonalizacao" class="hidden" role="menu" aria-label="Personalização">
+          <h3 id="menu-title">🎨 Aparência</h3>
+
+          <label for="colorPicker">Cor do Tema</label>
+          <input type="color" id="colorPicker" value="#0056d2" />
+
+          <hr />
+
+          <label>Plano de Fundo</label>
+          <div class="tema-buttons">
+            <button data-tema="claro" type="button">🏞️ Biblioteca Azul</button>
+            <button data-tema="noturno" type="button">🌌 Noite de Estudos</button>
+            <button data-tema="minimalista" type="button">🏙️ Mesa Minimalista</button>
+          </div>
+
+          <button id="btnUpload" type="button">🖼️ Enviar Imagem</button>
+          <input type="file" id="uploadFundo" accept="image/*" hidden />
+
+          <hr />
+
+          <label>Visualização</label>
+          <button id="btnCompacto" type="button">📋 Modo Compacto</button>
+
+          <hr />
+
+          <button id="btnModoEscuro" aria-pressed="false" type="button">🌙 Modo Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="kanban" id="board">
+    <!-- COLUNA 1 -->
+    <div class="coluna" id="coluna1">
+      <h2 class="col-title">📘 Conteúdo para estudar <span class="count" id="count-coluna1">0</span></h2>
+      <div class="lista" id="lista1" data-coluna="coluna1" aria-label="Conteúdo para estudar"></div>
+      <button class="add-btn" data-coluna="coluna1" type="button">+ Adicionar Tarefa</button>
+    </div>
+
+    <!-- COLUNA 2 -->
+    <div class="coluna" id="coluna2">
+      <h2 class="col-title">🚀 Em progresso <span class="count" id="count-coluna2">0</span></h2>
+      <div class="lista" id="lista2" data-coluna="coluna2" aria-label="Em progresso"></div>
+      <button class="add-btn" data-coluna="coluna2" type="button">+ Adicionar Tarefa</button>
+    </div>
+
+    <!-- COLUNA 3 -->
+    <div class="coluna" id="coluna3">
+      <h2 class="col-title">✅ Concluído <span class="count" id="count-coluna3">0</span></h2>
+      <div class="lista" id="lista3" data-coluna="coluna3" aria-label="Concluído"></div>
+      <button class="add-btn" data-coluna="coluna3" type="button">+ Adicionar Tarefa</button>
+    </div>
+  </main>
+
+  <!-- MODAL para criação/edição -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-content">
+      <button class="close" aria-label="Fechar" type="button">&times;</button>
+      <h2 id="modal-titulo">Nova Tarefa</h2>
+
+      <form id="tarefa-form">
+        <label for="titulo">Título*</label>
+        <input type="text" id="titulo" placeholder="Ex: Estudar JavaScript" required />
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" placeholder="Detalhes sobre o conteúdo..." rows="3"></textarea>
+
+        <label for="prioridade">Prioridade*</label>
+        <select id="prioridade" required>
+          <option value="Média">Média</option>
+          <option value="Alta">Alta</option>
+          <option value="Baixa">Baixa</option>
+        </select>
+
+        <label for="vencimento">Vencimento*</label>
+        <input type="date" id="vencimento" required />
+
+        <label for="responsavel">Responsável*</label>
+        <input type="text" id="responsavel" placeholder="Nome do responsável" required />
+
+        <label for="progresso">Progresso (%)</label>
+        <div class="progress-input">
+          <input type="range" id="progresso" min="0" max="100" value="0" />
+          <span id="progressoValor">0%</span>
+        </div>
+
+        <input type="hidden" id="colunaAtual" value="" />
+
+        <!-- TAG CREATOR -->
+        <label>Tags (opcional)</label>
+        <div class="tag-creator">
+          <input type="text" id="tagNameInput" placeholder="Nome da tag" />
+          <input type="color" id="tagColorInput" value="#6c757d" />
+          <button type="button" id="btnAddTag">+ Tag</button>
+        </div>
+        <div id="previewTags" aria-live="polite"></div>
+
+        <!-- SUBTAREFAS -->
+        <label>Subtarefas (Checklist)</label>
+        <div class="subtask-creator">
+          <input type="text" id="subtaskInput" placeholder="Adicionar subtarefa..." />
+          <button type="button" id="btnAddSubtask">+ Adicionar</button>
+        </div>
+        <div id="subtaskList"></div>
+
+        <div class="botoes-form">
+          <button type="submit" id="salvar-btn">Salvar</button>
+          <button type="button" id="cancelar-btn">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ESTATÍSTICAS -->
+  <div id="modalStats" class="modal hidden">
+    <div class="modal-content stats-modal">
+      <button class="close" onclick="fecharStats()">&times;</button>
+      <h2>📊 Estatísticas e Dashboard</h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📝</div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Total de Tarefas</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="statConcluidas">0</div>
+          <div class="stat-label">Concluídas</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">🚀</div>
+          <div class="stat-value" id="statProgresso">0</div>
+          <div class="stat-label">Em Progresso</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-value" id="statAtrasadas">0</div>
+          <div class="stat-label">Atrasadas</div>
+        </div>
+      </div>
+
+      <div class="completion-rate">
+        <h3>Taxa de Conclusão</h3>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="progressText">0%</p>
+      </div>
+
+      <div class="chart-container">
+        <h3>Tarefas por Prioridade</h3>
+        <div class="bar-chart" id="priorityChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL POMODORO -->
+  <div id="modalPomodoro" class="modal hidden">
+    <div class="modal-content pomodoro-modal">
+      <button class="close" onclick="fecharPomodoro()">&times;</button>
+      <h2>⏱️ Timer Pomodoro</h2>
+      
+      <div class="pomodoro-timer">
+        <div class="timer-display" id="pomodoroDisplay">25:00</div>
+        <div class="timer-label" id="pomodoroLabel">Tempo de Foco</div>
+      </div>
+
+      <div class="pomodoro-controls">
+        <button id="btnStartPomodoro" class="pomodoro-btn">▶️ Iniciar</button>
+        <button id="btnPausePomodoro" class="pomodoro-btn" disabled>⏸️ Pausar</button>
+        <button id="btnResetPomodoro" class="pomodoro-btn">🔄 Reiniciar</button>
+      </div>
+
+      <div class="pomodoro-stats">
+        <p>Pomodoros Completados Hoje: <strong id="pomodoroCount">0</strong></p>
+      </div>
+
+      <div class="pomodoro-settings">
+        <label>Duração do Foco (min):</label>
+        <input type="number" id="pomodoroFoco" value="25" min="1" max="60" />
+        
+        <label>Duração da Pausa (min):</label>
+        <input type="number" id="pomodoroPausa" value="5" min="1" max="30" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Input oculto para importar -->
+  <input type="file" id="importFile" accept=".json" hidden />
+
+  <script src="js/crypto.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

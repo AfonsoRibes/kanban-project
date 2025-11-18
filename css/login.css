@@ -1,0 +1,268 @@
+/* ============================================
+   LOGIN/REGISTRO/RECUPERAÇÃO - Estilo Moderno
+============================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0056d2, #00b4d8);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ============================================
+   CONTAINER PRINCIPAL
+============================================ */
+.login-container {
+  background: #ffffff;
+  padding: 40px 35px;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  transition: background 0.3s, color 0.3s;
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.login-container h2 {
+  margin: 0 0 24px 0;
+  font-size: 1.8rem;
+  color: #0056d2;
+  font-weight: 700;
+}
+
+/* ============================================
+   FORMULÁRIO
+============================================ */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ============================================
+   INPUTS
+============================================ */
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1.5px solid #ccc;
+  font-size: 15px;
+  background: #f8f9fa;
+  transition: all 0.2s;
+}
+
+input:focus {
+  border-color: #0056d2;
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.1);
+}
+
+input::placeholder {
+  color: #999;
+}
+
+/* Caixa da senha com ícone */
+.password-box,
+.input-pass {
+  position: relative;
+  width: 100%;
+}
+
+.password-box input,
+.input-pass input {
+  padding-right: 45px !important;
+}
+
+.toggle-btn,
+.input-pass .toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 6px 8px;
+  transition: opacity 0.2s;
+  width: auto;
+  height: auto;
+  line-height: 1;
+}
+
+.toggle-btn:hover,
+.input-pass .toggle:hover {
+  opacity: 0.6;
+}
+
+/* ============================================
+   BOTÕES
+============================================ */
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #0056d2;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: #003c94;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 86, 210, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary {
+  background: #0056d2;
+}
+
+.dark-btn {
+  margin-top: 16px;
+  padding: 12px;
+  background: #333;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.dark-btn:hover {
+  background: #1a1a1a;
+}
+
+/* ============================================
+   LINKS
+============================================ */
+.links {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.links a {
+  color: #0056d2;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.links a:hover {
+  color: #003c94;
+  text-decoration: underline;
+}
+
+/* ============================================
+   MODO ESCURO
+============================================ */
+body.dark-mode {
+  background: linear-gradient(135deg, #0b0b0d, #1a1a1d);
+  color: #f2f2f2;
+}
+
+body.dark-mode .login-container {
+  background: #1f1f22;
+  color: #e9e9e9;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .login-container h2 {
+  color: #76b2ff;
+}
+
+body.dark-mode input {
+  background: #2b2c31;
+  color: #eaeaea;
+  border: 1.5px solid #444;
+}
+
+body.dark-mode input:focus {
+  border-color: #76b2ff;
+  background: #333;
+  box-shadow: 0 0 0 3px rgba(118, 178, 255, 0.1);
+}
+
+body.dark-mode input::placeholder {
+  color: #777;
+}
+
+body.dark-mode .links a {
+  color: #76b2ff;
+}
+
+body.dark-mode .links a:hover {
+  color: #a5c9ff;
+}
+
+body.dark-mode button.primary {
+  background: #0070ff;
+}
+
+body.dark-mode button.primary:hover {
+  background: #0059cc;
+}
+
+body.dark-mode .dark-btn {
+  background: #555;
+}
+
+body.dark-mode .dark-btn:hover {
+  background: #444;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+============================================ */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 30px 25px;
+  }
+
+  .login-container h2 {
+    font-size: 1.5rem;
+  }
+
+  input,
+  button {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+}
